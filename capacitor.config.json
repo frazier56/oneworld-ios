@@ -1,1 +1,14 @@
-{"appId":"ai.oneworldlabs.oneworld","appName":"One World Labs","webDir":"www","ios":{"contentInset":"always"}}
+{
+  "appId": "ai.oneworldlabs.oneworld",
+  "appName": "One World Labs",
+  "webDir": "www",
+  "server": {
+    "url": "https://app.oneworldlabs.ai",
+    "errorPath": "offline.html",
+    "allowNavigation": ["app.oneworldlabs.ai", "*.oneworldlabs.ai"]
+  },
+  "ios": {
+    "contentInset": "always",
+    "appendUserAgent": "OneWorldApp/ios"
+  }
+}

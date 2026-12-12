@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>One World</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font-family: -apple-system, system-ui, sans-serif; background: #FAFAF8; color: #0B0F1A; text-align: center; }
+  @media (prefers-color-scheme: dark) { body { background: #0B0F1A; color: #FAFAF8; } }
+  main { padding: 32px 24px; max-width: 360px; }
+  img { width: 64px; height: 64px; }
+  h1 { font-size: 20px; margin: 20px 0 8px; }
+  p { font-size: 15px; line-height: 1.45; opacity: .7; margin: 0 0 24px; }
+  button { font: inherit; font-weight: 700; font-size: 16px; border: 0; border-radius: 12px;
+           padding: 14px 28px; background: #14B8A6; color: #fff; min-width: 200px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="mark-oneworld.png" alt="" />
+  <h1 id="t">No internet connection</h1>
+  <p id="d">One World needs the internet. Check your connection and try again.</p>
+  <button id="b" type="button">Try again</button>
+</main>
+<script>
+  (function () {
+    var es = /^es/i.test(navigator.language || "");
+    if (es) {
+      document.documentElement.lang = "es";
+      document.getElementById("t").textContent = "Sin conexión a internet";
+      document.getElementById("d").textContent = "One World necesita internet. Revisa tu conexión e inténtalo de nuevo.";
+      document.getElementById("b").textContent = "Reintentar";
+    }
+    function go() { location.href = "https://app.oneworldlabs.ai/"; }
+    document.getElementById("b").addEventListener("click", go);
+    window.addEventListener("online", go);
+  })();
+</script>
+</body>
+</html>
